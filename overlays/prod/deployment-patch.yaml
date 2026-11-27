@@ -16,8 +16,8 @@ spec:
               value: prod
           resources:
             requests:
-              cpu: 250m
-              memory: 512Mi
+              cpu: 200m
+              memory: 100Mi
             limits:
               cpu: "1"
               memory: 1Gi

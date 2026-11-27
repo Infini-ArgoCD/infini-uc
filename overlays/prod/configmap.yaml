@@ -4,5 +4,3 @@ metadata:
   name: nacos-client
 data:
   APP_NACOS_SERVER: "nacos.devops.svc.cluster.local:8848"
-  NACOS_NAMESPACE_ID: "prod"
-  NACOS_GROUP: "UC"

@@ -28,6 +28,18 @@ spec:
     spec:
       serviceAccountName: infini-uc
       terminationGracePeriodSeconds: 30
+      volumes:
+        - name: app-certs
+          secret:
+            secretName: app-certs
+            items:
+              - key: ca.crt
+                path: ca.crt
+              - key: bff.crt
+                path: app.crt
+              - key: bff.key
+                path: app.key
+            defaultMode: 420
       containers:
         - name: infini-uc
           image: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc:latest
@@ -80,3 +92,7 @@ spec:
             successThreshold: 1
             timeoutSeconds: 1
           resources: {}
+          volumeMounts:
+            - name: app-certs
+              readOnly: true
+              mountPath: /etc/infini/ca
