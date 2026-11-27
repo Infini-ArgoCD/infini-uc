@@ -3,4 +3,6 @@ kind: ConfigMap
 metadata:
   name: nacos-client
 data:
-  APP_NACOS_SERVER: "nacos.test.infini.internal:8848"
+  APP_NACOS_SERVER: "nacos.devops.svc.cluster.local:8848"
+  NACOS_NAMESPACE_ID: "test"
+  NACOS_GROUP: "UC"
