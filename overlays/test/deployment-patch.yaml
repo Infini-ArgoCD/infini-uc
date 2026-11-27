@@ -14,10 +14,12 @@ spec:
           env:
             - name: APP_ENV
               value: test
+            - name: APP_KMS_KEY_ID
+              value: "infini-dev-app-root"
           resources:
             requests:
               cpu: 50m
-              memory: 50Mi
+              memory: 20Mi
             limits:
-              cpu: 500m
-              memory: 300Mi
+              cpu: 200m
+              memory: 200Mi

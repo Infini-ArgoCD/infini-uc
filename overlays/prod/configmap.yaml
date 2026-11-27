@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: nacos-client
-data:
-  APP_NACOS_SERVER: "nacos.devops.svc.cluster.local:8848"

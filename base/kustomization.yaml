@@ -8,6 +8,8 @@ resources:
 
 namespace: infini-uc
 
-commonLabels:
-  app.kubernetes.io/name: infini-uc
-  app.kubernetes.io/managed-by: Kustomize
+labels:
+  - includeSelectors: true
+    pairs:
+      app.kubernetes.io/name: infini-uc
+      app.kubernetes.io/managed-by: Kustomize

@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
   - ../../base
-  - configmap.yaml
   - secret.yaml
 
 patches:
@@ -18,10 +17,13 @@ patches:
 
 namespace: infini-uc-sandbox
 
-commonLabels:
-  app.kubernetes.io/instance: infini-uc
-  env: sandbox
+labels:
+  - includeSelectors: true
+    pairs:
+      app.kubernetes.io/instance: infini-uc
+      env: sandbox
+
 images:
   - name: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc
     newName: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc-sandbox
-    newTag: sandbox-v0.1.0-1
+    newTag: sandbox-v0.1.0-7

@@ -35,9 +35,9 @@ spec:
             items:
               - key: ca.crt
                 path: ca.crt
-              - key: bff.crt
+              - key: uc.crt
                 path: app.crt
-              - key: bff.key
+              - key: uc.key
                 path: app.key
             defaultMode: 420
       containers:
@@ -51,13 +51,8 @@ spec:
           env:
             - name: APP_ENV
               value: test
-            - name: APP_LOG_FORMAT
-              value: json
             - name: APP_NACOS_SERVER
-              valueFrom:
-                configMapKeyRef:
-                  name: nacos-client
-                  key: APP_NACOS_SERVER
+              value: nacos.devops.svc.cluster.local:8848
             - name: APP_NACOS_USER
               valueFrom:
                 secretKeyRef:
@@ -68,9 +63,11 @@ spec:
                 secretKeyRef:
                   name: nacos-client-auth
                   key: APP_NACOS_PWD
-          envFrom:
-            - configMapRef:
-                name: nacos-client
+            - name: APP_POD_IP
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: status.podIP
           livenessProbe:
             failureThreshold: 3
             httpGet:

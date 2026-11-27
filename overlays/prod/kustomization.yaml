@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
   - ../../base
-  - configmap.yaml
   - secret.yaml
 
 patches:
@@ -16,11 +15,14 @@ patches:
       kind: ServiceAccount
       name: infini-uc
 
-namespace: infini-uc-prod
+namespace: infini-uc
 
-commonLabels:
-  app.kubernetes.io/instance: infini-uc
-  env: prod
+labels:
+  - includeSelectors: true
+    pairs:
+      app.kubernetes.io/instance: infini-uc
+      env: prod
+
 images:
   - name: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc
     newName: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc-prod
