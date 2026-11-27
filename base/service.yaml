@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: infini-uc
+  labels:
+    app.kubernetes.io/instance: infini-uc
+    app.kubernetes.io/name: infini-uc
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: infini-uc
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP

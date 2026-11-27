@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infini-uc
+  labels:
+    app.kubernetes.io/instance: infini-uc
+    app.kubernetes.io/name: infini-uc
+    app.kubernetes.io/version: 1.0.0
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: infini-uc
+      app.kubernetes.io/name: infini-uc
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: infini-uc
+        app.kubernetes.io/name: infini-uc
+        app.kubernetes.io/version: 1.0.0
+    spec:
+      serviceAccountName: infini-uc
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: infini-uc
+          image: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: APP_ENV
+              value: test
+            - name: APP_LOG_FORMAT
+              value: json
+            - name: APP_NACOS_SERVER
+              valueFrom:
+                configMapKeyRef:
+                  name: nacos-client
+                  key: APP_NACOS_SERVER
+            - name: APP_NACOS_USER
+              valueFrom:
+                secretKeyRef:
+                  name: nacos-client-auth
+                  key: APP_NACOS_USER
+            - name: APP_NACOS_PWD
+              valueFrom:
+                secretKeyRef:
+                  name: nacos-client-auth
+                  key: APP_NACOS_PWD
+          envFrom:
+            - configMapRef:
+                name: nacos-client
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
