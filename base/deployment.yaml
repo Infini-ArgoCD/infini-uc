@@ -70,21 +70,17 @@ spec:
                   fieldPath: status.podIP
           livenessProbe:
             failureThreshold: 3
-            httpGet:
-              path: /ready
+            tcpSocket:
               port: 8080
-              scheme: HTTP
-            initialDelaySeconds: 10
+            initialDelaySeconds: 5
             periodSeconds: 10
             successThreshold: 1
             timeoutSeconds: 1
           readinessProbe:
             failureThreshold: 3
-            httpGet:
-              path: /ready
+            tcpSocket:
               port: 8080
-              scheme: HTTP
-            initialDelaySeconds: 10
+            initialDelaySeconds: 5
             periodSeconds: 10
             successThreshold: 1
             timeoutSeconds: 1
