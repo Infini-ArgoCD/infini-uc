@@ -31,14 +31,14 @@ spec:
       volumes:
         - name: app-certs
           secret:
-            secretName: app-certs
+            secretName: infini-uc-client-tls
             items:
+              - key: tls.crt
+                path: app.crt
+              - key: tls.key
+                path: app.key
               - key: ca.crt
                 path: ca.crt
-              - key: uc.crt
-                path: app.crt
-              - key: uc.key
-                path: app.key
             defaultMode: 420
       containers:
         - name: infini-uc

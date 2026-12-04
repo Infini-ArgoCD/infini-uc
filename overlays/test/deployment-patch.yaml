@@ -23,11 +23,3 @@ spec:
             limits:
               cpu: 200m
               memory: 200Mi
-      volumes:
-        - name: app-certs
-          secret:
-            secretName: infini-uc-client-tls
-            items:
-              - { key: tls.crt, path: app.crt }
-              - { key: tls.key, path: app.key }
-              - { key: ca.crt,  path: ca.crt }
