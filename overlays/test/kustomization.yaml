@@ -26,4 +26,4 @@ labels:
 images:
   - name: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc
     newName: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-uc-test
-    newTag: test-v0.1.0-34
+    newTag: test-v0.1.0-35
