@@ -1,0 +1,21 @@
+# Provision nacos-service-auth in the target namespace before syncing.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infini-uc
+spec:
+  template:
+    spec:
+      containers:
+        - name: infini-uc
+          env:
+            - name: APP_NACOS_USER
+              valueFrom:
+                secretKeyRef:
+                  name: nacos-service-auth
+                  key: APP_NACOS_USER
+            - name: APP_NACOS_PWD
+              valueFrom:
+                secretKeyRef:
+                  name: nacos-service-auth
+                  key: APP_NACOS_PWD
