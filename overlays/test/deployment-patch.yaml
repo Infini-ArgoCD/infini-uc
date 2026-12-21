@@ -16,6 +16,17 @@ spec:
               value: test
             - name: APP_KMS_KEY_ID
               value: "infini-dev-app-root"
+            # Temporal OAuth client_credentials 凭证（Secret 手工创建，不入 Git）
+            - name: TEMPORAL_AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: temporal-auth-client
+                  key: client-id
+            - name: TEMPORAL_AUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: temporal-auth-client
+                  key: client-secret
           resources:
             requests:
               cpu: 50m
