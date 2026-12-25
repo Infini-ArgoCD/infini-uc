@@ -18,8 +18,8 @@ spec:
               value: "infini-prod-app-root"
           resources:
             requests:
-              cpu: 200m
-              memory: 30Mi
+              cpu: 50m
+              memory: 64Mi
             limits:
-              cpu: "1"
-              memory: 1Gi
+              cpu: "200m"
+              memory: 512Mi
