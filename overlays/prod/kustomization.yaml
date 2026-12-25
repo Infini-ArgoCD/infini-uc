@@ -3,9 +3,9 @@ kind: Kustomization
 
 resources:
   - ../../base
-  - secret.yaml
 
 patches:
+  - path: nacos-auth-patch.yaml
   - path: deployment-patch.yaml
     target:
       kind: Deployment
