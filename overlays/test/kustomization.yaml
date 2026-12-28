@@ -5,6 +5,7 @@ resources:
   - ../../base
   - secret.yaml
   - servicemonitor.yaml
+  - rbac-certificate-request.yaml
 
 patches:
   - path: deployment-patch.yaml

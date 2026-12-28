@@ -18,6 +18,16 @@ spec:
               value: "infini-dev-app-root"
             - name: CERT_ISSUER
               value: infini-staging-ca
+            - name: KUBERNETES_ENDPOINT
+              value: https://kubernetes.default.svc
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
             # Temporal OAuth client_credentials 凭证（Secret 手工创建，不入 Git）
             - name: TEMPORAL_AUTH_CLIENT_ID
               valueFrom:
